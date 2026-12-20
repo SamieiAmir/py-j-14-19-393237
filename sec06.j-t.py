@@ -5,14 +5,10 @@
 wallet = 500000
 total_buy = 0
 
-cart_p1 = ""
-cart_c1 = 0
-cart_p2 = ""
-cart_c2 = 0
-cart_p3 = ""
-cart_c3 = 0
+cart_products = []
+cart_counts = []
 
-product_names = ["phone", "mouse", "keyboard", "headphone", "flash"]
+product_names = ["jacket", "t-shirt", "pants", "hoodie", "socks"]
 product_prices = [150000, 50000, 80000, 100000, 40000]
 
 menu = [
@@ -61,15 +57,17 @@ while True:
                 total_buy = total_buy + price
                 print("Purchase successful!")
 
-                if cart_p1 == "" or cart_p1 == product:
-                    cart_p1 = product
-                    cart_c1 = cart_c1 + count
-                elif cart_p2 == "" or cart_p2 == product:
-                    cart_p2 = product
-                    cart_c2 = cart_c2 + count
-                elif cart_p3 == "" or cart_p3 == product:
-                    cart_p3 = product
-                    cart_c3 = cart_c3 + count
+                existing_index = -1
+                for i in range(len(cart_products)):
+                    if cart_products[i] == product:
+                        existing_index = i
+                        break
+
+                if existing_index != -1:
+                    cart_counts[existing_index] = cart_counts[existing_index] + count
+                elif len(cart_products) < 3:
+                    cart_products.append(product)
+                    cart_counts.append(count)
                 else:
                     print("Cart is full!")
             else:
@@ -77,18 +75,11 @@ while True:
 
         case "3":
             print("\n--- Shopping Cart ---")
-            empty = True
-            if cart_p1 != "":
-                print(cart_p1, ":", cart_c1)
-                empty = False
-            if cart_p2 != "":
-                print(cart_p2, ":", cart_c2)
-                empty = False
-            if cart_p3 != "":
-                print(cart_p3, ":", cart_c3)
-                empty = False
-            if empty:
+            if len(cart_products) == 0:
                 print("Cart is empty!")
+            else:
+                for i in range(len(cart_products)):
+                    print(cart_products[i], ":", cart_counts[i])
 
         case "4":
             print("Your wallet:", wallet)
@@ -100,7 +91,6 @@ while True:
 
         case _:
             print("Invalid choice!")
-
 
 balance = 5000000
 other_balance = 0
