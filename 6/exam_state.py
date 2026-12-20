@@ -1,0 +1,3 @@
+score = 0
+last_score = 0
+played = False
