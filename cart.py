@@ -1,6 +1,6 @@
 
 
-cart_products = []
+Cart_products = []
 cart_counts = []
 
 
